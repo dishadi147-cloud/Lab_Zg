@@ -1,6 +1,6 @@
 ﻿using LibrarySystem;
 
-Console.WriteLine("========== ИСХОДНЫЕ ДАННЫЕ ==========");
+Console.WriteLine(" ИСХОДНЫЕ ДАННЫЕ ");
 
 PhysicalBook book1 = new PhysicalBook(1, DateTime.Parse("2024-01-15"), "Просвещение", 350);
 PhysicalBook book2 = new PhysicalBook(2, DateTime.Parse("2024-02-20"), "Эксмо", 280);
@@ -12,7 +12,7 @@ Library<LibraryItem> library = new Library<LibraryItem>(items);
 
 library.PrintAllItems();
 
-Console.WriteLine("\n========== ДЕМОНСТРАЦИЯ ОПЕРАТОРА + (ДОБАВЛЕНИЕ) ==========");
+Console.WriteLine("\n ДЕМОНСТРАЦИЯ ОПЕРАТОРА + (ДОБАВЛЕНИЕ) ");
 
 // Добавляем ebook2 через оператор +
 Console.WriteLine("Добавляем ebook2 (ID=4) через оператор +:");
@@ -26,7 +26,7 @@ library = ebook3 + library;
 Console.WriteLine("\nРезультат после добавлений:");
 library.PrintAllItems();
 
-Console.WriteLine("\n========== ДЕМОНСТРАЦИЯ ОПЕРАТОРА - (УДАЛЕНИЕ) ==========");
+Console.WriteLine("\n ДЕМОНСТРАЦИЯ ОПЕРАТОРА - (УДАЛЕНИЕ) ");
 
 // Удаляем book2 (ID=2) через оператор - по объекту
 Console.WriteLine("Удаляем book2 (ID=2) через оператор -:");
@@ -39,7 +39,7 @@ library = library - 3;
 Console.WriteLine("\nРезультат после удалений:");
 library.PrintAllItems();
 
-Console.WriteLine("\n========== ДЕМОНСТРАЦИЯ МЕТОДА РАСШИРЕНИЯ IsOverdue ==========");
+Console.WriteLine("\n ДЕМОНСТРАЦИЯ МЕТОДА РАСШИРЕНИЯ IsOverdue ");
 
 // Сначала выдаём книги (чтобы они стали недоступными)
 Console.WriteLine("--- Выдаём книги ---");
@@ -48,7 +48,7 @@ var ebookToBorrow = library.FindById(4);  // ebook2
 if (ebookToBorrow != null)
     library.BorrowItem(ebookToBorrow);
 
-Console.WriteLine("\n--- Проверка просрочки ---");
+Console.WriteLine("\n Проверка просрочки ");
 
 // Проверка IsOverdue для book1 (получена 15.01.2024)
 Console.WriteLine($"book1 (дата получения: {book1.DateReceived.ToShortDateString()}):");
@@ -61,7 +61,7 @@ Console.WriteLine($"\nbook1 просрочена сегодня? {book1.IsOverdu
 // Проверка с кастомным сроком
 Console.WriteLine($"\nbook1 просрочена на 01.02.2024 при сроке 30 дней: {book1.IsOverdue(DateTime.Parse("2024-02-01"), 30)}");
 
-Console.WriteLine("\n========== ДЕМОНСТРАЦИЯ МЕТОДА РАСШИРЕНИЯ CountAvailable ==========");
+Console.WriteLine("\n ДЕМОНСТРАЦИЯ МЕТОДА РАСШИРЕНИЯ CountAvailable ");
 
 Console.WriteLine($"Количество доступных предметов в библиотеке: {library.CountAvailable()}");
 
@@ -72,5 +72,5 @@ foreach (var item in available)
     item.PrintInfo();
 }
 
-Console.WriteLine("\n========== ФИНАЛЬНОЕ СОСТОЯНИЕ БИБЛИОТЕКИ ==========");
+Console.WriteLine("\n ФИНАЛЬНОЕ СОСТОЯНИЕ БИБЛИОТЕКИ ");
 library.PrintAllItems();

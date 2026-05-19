@@ -44,55 +44,36 @@ namespace LibrarySystem
             return _items.FirstOrDefault(item => item.Id == id);
         }
 
-        // ============================================================
-        // ДОБАВЛЕННЫЙ МЕТОД: RemoveItem (нужен для оператора -)
-        // ============================================================
 
         public bool RemoveItem(T item)
         {
             return _items.Remove(item);
         }
 
-        // ============================================================
-        // ПЕРЕГРУЗКА ОПЕРАТОРА + (ДОБАВЛЕНИЕ ПРЕДМЕТА)
-        // ============================================================
-
-        /// <summary>
-        /// Оператор +: добавляет предмет в библиотеку
-        /// </summary>
         public static Library<T> operator +(Library<T> library, T item)
         {
-            // Создаём новую библиотеку с копией всех элементов
+
             Library<T> newLibrary = new Library<T>(library._items);
 
-            // Добавляем новый предмет
+
             newLibrary.AddItem(item);
 
             Console.WriteLine($"[+] Предмет ID={item.Id} добавлен в библиотеку");
             return newLibrary;
         }
 
-        /// <summary>
-        /// Оператор +: порядок не важен (предмет + библиотека)
-        /// </summary>
+
         public static Library<T> operator +(T item, Library<T> library)
         {
             return library + item;
         }
 
-        // ============================================================
-        // ПЕРЕГРУЗКА ОПЕРАТОРА - (УДАЛЕНИЕ ПРЕДМЕТА)
-        // ============================================================
-
-        /// <summary>
-        /// Оператор -: удаляет предмет из библиотеки
-        /// </summary>
         public static Library<T> operator -(Library<T> library, T item)
         {
-            // Создаём новую библиотеку с копией всех элементов
+
             Library<T> newLibrary = new Library<T>(library._items);
 
-            // Удаляем предмет
+
             bool removed = newLibrary.RemoveItem(item);
 
             if (removed)
@@ -103,14 +84,11 @@ namespace LibrarySystem
             return newLibrary;
         }
 
-        /// <summary>
-        /// Оператор -: удаляет предмет по ID
-        /// </summary>
+
         public static Library<T> operator -(Library<T> library, int id)
         {
             Library<T> newLibrary = new Library<T>(library._items);
 
-            // Находим и удаляем предмет по ID
             T? itemToRemove = newLibrary.FindById(id);
             if (itemToRemove != null)
             {

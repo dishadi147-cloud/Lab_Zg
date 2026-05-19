@@ -281,54 +281,6 @@ void floydWarshall(AdjacencyMatrix* mat) {
 }
 
 
-
-void dijkstra(AdjacencyMatrix* mat, int startVertex) {
-    int n = mat->vertexCount;
-    int dist[MAX_VERTICES];
-    int visited[MAX_VERTICES] = { 0 };
-
-   
-    for (int i = 0; i < n; i++) {
-        dist[i] = INF;
-    }
-    dist[startVertex] = 0;
-
-  
-    for (int count = 0; count < n - 1; count++) {
-   
-        int minDist = INF;
-        int u = -1;
-
-        for (int i = 0; i < n; i++) {
-            if (!visited[i] && dist[i] < minDist) {
-                minDist = dist[i];
-                u = i;
-            }
-        }
-
-        if (u == -1) break; 
-        visited[u] = 1;
-
-     
-        for (int v = 0; v < n; v++) {
-            if (!visited[v] && mat->matrix[u][v] != INF) {
-                if (dist[u] + mat->matrix[u][v] < dist[v]) {
-                    dist[v] = dist[u] + mat->matrix[u][v];
-                }
-            }
-        }
-    }
-
-    printf("\nАлгоритм Дейкстры (от вершины %d):\n", startVertex);
-    for (int i = 0; i < n; i++) {
-        if (dist[i] == INF)
-            printf("  %d -> %d: ∞\n", startVertex, i);
-        else
-            printf("  %d -> %d: %d\n", startVertex, i, dist[i]);
-    }
-}
-
-
 void buildDefaultGraph(AdjacencyList* list, AdjacencyMatrix* mat) {
 
 
@@ -405,8 +357,6 @@ int main() {
     printf("\nЗАДАНИЕ 3: АЛГОРИТМ ФЛОЙДА-УОРШЕЛЛА\n");
     floydWarshall(&adjMatrix);
 
-    printf("\nАЛГОРИТМ ДЕЙКСТРЫ\n");
-    dijkstra(&adjMatrix, 0);
 
     return 0;
 }
