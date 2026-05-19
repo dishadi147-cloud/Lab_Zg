@@ -1,12 +1,26 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace ConsoleApp3
+namespace LibrarySystem
 {
-    internal class LibraryExtensions
+    public static class LibraryExtensions
     {
+
+        public static bool IsOverdue(this LibraryItem item, DateTime currentDate)
+        {
+            if (item.IsAvailable)
+                return false;
+
+            if (!item.DueDate.HasValue)
+                return false;
+
+            return currentDate > item.DueDate.Value;
+        }
+
+
+        public static int CountAvailable<T>(this Library<T> library) where T : LibraryItem
+        {
+            return library.GetAvailableItems().Count;
+        }
     }
 }
